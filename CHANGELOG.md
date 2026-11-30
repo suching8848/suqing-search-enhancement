@@ -1,5 +1,11 @@
 # Changes / 更新
 
+## 0.1.4-rc.6 · 2026-11-30
+
+适配 CleanUI 2.10.8 的行复用和搜索结果置顶。
+
+Adapts row reuse and prioritization of search results to CleanUI 2.10.8.
+
 ## 0.1.4-rc.5 — 2026-11-18
 
 适配 CleanUI 2.10.6 和 2.10.7 的库存搜索、行复用及堆叠置顶。CleanUI 两个已核对的渲染分支各通过 1,316 项离线断言。

@@ -1,12 +1,18 @@
 # SuQing's Search Enhancement
 
+[简体中文](README.md) · [English](README.en.md)
+
+## 0.1.4-rc.6 · 2026-11-30
+
+Adapts row reuse and prioritization of search results to CleanUI 2.10.8. Offline checks cover Build 42.22.2 single-player. The new interactions await in-game confirmation.
+
 Current item identity, visibility and upload status: [workshop-item.json](publishing/workshop-item.json). Frozen manifests under release/ retain their preparation-time state; an old uploaded=false value there does not describe the current Steam item.
 
 Updates reuse the same Workshop item. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [GitHub source](https://github.com/suching8848/suqing-search-enhancement)
 
 [简体中文](README.md)
 
-The current source is candidate 0.1.4-rc.5 for Project Zomboid B42.21 and B42.22.2 single-player. Search priority and refreshes preserve the visible child selections and Shift anchor of a selected stack in CleanUI 42.22. The Mod ID is `SuQingSearchEnhancement`. Searches scan across frames. The first matches in the current list are highlighted and moved to the top immediately. Further highlights appear as the scan progresses, and stable lists combine nearby priority updates. F8 shows “Searching” during the scan and the final match count after checking container scope and contents. Stable queries reuse text matches, and the pinyin cache evicts individual entries. Reviewed CleanUI paths reuse native order when the list and filters are unchanged. Expanding or collapsing a stack reuses the click's rebuild and keeps matching stacks first on the first frame.
+The current source is candidate 0.1.4-rc.6 for Project Zomboid B42.21 and B42.22.2 single-player. Search priority and refreshes preserve the visible child selections and Shift anchor of a selected stack in CleanUI 42.22. The Mod ID is `SuQingSearchEnhancement`. Searches scan across frames. The first matches in the current list are highlighted and moved to the top immediately. Further highlights appear as the scan progresses, and stable lists combine nearby priority updates. F8 shows “Searching” during the scan and the final match count after checking container scope and contents. Stable queries reuse text matches, and the pinyin cache evicts individual entries. Reviewed CleanUI paths reuse native order when the list and filters are unchanged. Expanding or collapsing a stack reuses the click's rebuild and keeps matching stacks first on the first frame.
 
 Adapts inventory search, row reuse and stack priority to CleanUI 2.10.6 and 2.10.7. Both reviewed CleanUI rendering branches passed 1,316 offline assertions each.
 
