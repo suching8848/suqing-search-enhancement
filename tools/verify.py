@@ -1,6 +1,7 @@
 """Offline checks using PZ's standalone compiler and mock regression suites."""
 from datetime import datetime
 import argparse
+import os
 import hashlib
 import json
 from pathlib import Path
@@ -10,11 +11,16 @@ import subprocess
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+GAME = Path(os.environ.get("PZ_GAME_ROOT", ROOT.parents[1])).resolve()
 MOD = ROOT / "mods/SuQingSearchEnhancement/42"
 LUA = MOD / "media/lua"
 TESTS = ROOT / "tests"
 OUT = ROOT / "validation"
-JAVAC = Path(r"E:\code\java-1.8.0-openjdk-1.8.0.392-1.b08.redhat.windows.x86_64\bin\javac.exe")
+JAVAC = os.environ.get("PZ_JAVAC", "javac")
+JAVA = GAME / "jre64/bin/java.exe"
+LAUNCHER = json.loads((GAME / "ProjectZomboid64.json").read_text(encoding="utf-8-sig"))
+RUNTIME_CLASSPATH = [GAME / entry for entry in LAUNCHER["classpath"]]
+CLASSPATH = ";".join(str(path) for path in [OUT, *RUNTIME_CLASSPATH])
 
 
 def run(label, arguments):
@@ -54,7 +60,12 @@ def cleanui_release_fixture(game_version):
         ("42.22", "2.10.4"): "257448f465e4a5f31fa211d0e2fe75670d75c897c82b3ef8782135261709025f",
         ("42.19", "2.10.5"): "7d91f99918dd51a3c72cbae8916f053638e576691cf9d112a11f5a47815917f8",
         ("42.22", "2.10.5"): "34e7b696f17417b0e93cbb6b4d31e49b70bf5d2efa9e7975b362dd42df32ca0a",
+        ("42.19", "2.10.6"): "7d91f99918dd51a3c72cbae8916f053638e576691cf9d112a11f5a47815917f8",
+        ("42.22", "2.10.6"): "34e7b696f17417b0e93cbb6b4d31e49b70bf5d2efa9e7975b362dd42df32ca0a",
+        ("42.19", "2.10.7"): "723ac417c92137c78a0f93f2c9c9305ff9a85af70b5bab85eb3129a144a7c5a4",
+        ("42.22", "2.10.7"): "e45fec52f1a26f4be6e5cb9438913f4aba5ffa832ff29718d961942558216258",
     }
+    reviewed_panes[(branch_name, "2.10.8")] = reviewed_panes[(branch_name, "2.10.7")]
     reviewed_search_handlers = {
         "42.19": "c4ce5c0d7d8c3da1b61d7783ff3cd62c6bec2b3ac5e4b6e698d3b12529454c23",
         "42.22": "23e208c66901390befa9952d65c51ec008ae3dc1e5056fbd27d6669f597108af",
@@ -103,24 +114,17 @@ def cleanui_release_fixture(game_version):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=OUT)
-    parser.add_argument("--game-dir", type=Path, default=ROOT.parents[1])
-    parser.add_argument("--game-jar", type=Path)
-    source_patch = Path(r"E:\code\suqing-project-zomboid-patches\src\SuQingUIInteractionFixes\42\media\lua\client\SuQing_ProximitySelectionFix.lua")
-    parser.add_argument("--interaction-patch", type=Path, default=source_patch if source_patch.is_file() else Path(
-        r"C:\Users\15792\Zomboid\mods\SuQingUIInteractionFixes\42\media\lua\client\SuQing_ProximitySelectionFix.lua"))
+    parser.add_argument("--game-jar", type=Path, default=GAME / "projectzomboid.jar")
+    source_patch = ROOT.parent / "suqing-project-zomboid-patches/src/SuQingUIInteractionFixes/42/media/lua/client/SuQing_ProximitySelectionFix.lua"
+    parser.add_argument("--interaction-patch", type=Path, default=source_patch if source_patch.is_file() else
+                        Path.home() / "Zomboid/mods/SuQingUIInteractionFixes/42/media/lua/client/SuQing_ProximitySelectionFix.lua")
     args = parser.parse_args()
-    game_dir = args.game_dir.resolve()
-    game_jar = args.game_jar or game_dir / "projectzomboid.jar"
-    run_verification(args.output.resolve(), game_dir, game_jar.resolve(), args.interaction_patch.resolve())
+    run_verification(args.output.resolve(), args.game_jar.resolve(), args.interaction_patch.resolve())
 
 
-def run_verification(output, game_dir, game_jar, interaction_patch):
-    global OUT, GAME, JAVA, RUNTIME_CLASSPATH, CLASSPATH
+def run_verification(output, game_jar, interaction_patch):
+    global OUT, RUNTIME_CLASSPATH, CLASSPATH
     OUT = output
-    GAME = game_dir
-    JAVA = GAME / "jre64/bin/java.exe"
-    launcher = json.loads((GAME / "ProjectZomboid64.json").read_text(encoding="utf-8-sig"))
-    RUNTIME_CLASSPATH = [GAME / entry for entry in launcher["classpath"]]
     RUNTIME_CLASSPATH = [game_jar if path.name == "projectzomboid.jar" else path for path in RUNTIME_CLASSPATH]
     CLASSPATH = ";".join(str(path) for path in [OUT, *RUNTIME_CLASSPATH])
     OUT.mkdir(parents=True, exist_ok=True)
@@ -210,14 +214,14 @@ def run_verification(output, game_dir, game_jar, interaction_patch):
         cases = re.search(r"cases=(\d+)", log)
         if cases:
             regression[name]["cases"] = int(cases.group(1))
-    classpath_files = [
-        {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-        for path in RUNTIME_CLASSPATH if path.is_file()
-    ]
     summary = {"result": "PASS", "checked_at": datetime.now().astimezone().isoformat(),
                "game_version": game_version,
                "lua_product_files": len(files),
-               "runtime_classpath": classpath_files,
+               "runtime_classpath": [
+                   {"path": str(path), "kind": "directory"} if path.is_dir()
+                   else {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                   for path in RUNTIME_CLASSPATH
+               ],
                "regression": regression,
                "assertions": sum(item["assertions"] for item in regression.values()),
                "ordering_compatibility_source": {"path": str(interaction_patch),

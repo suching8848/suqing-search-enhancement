@@ -23,7 +23,10 @@ function isShiftKeyDown() return false end
 M.cleanVersion = assert(CleanUIReleaseVersion)
 local cleanDir = "D:/fixture/CleanUI/" .. assert(CleanUIReleaseBranch)
 local bridgeDir = "D:/fixture/SuQingUIInteractionFixes/42"
+-- This fixture extracts the real input handlers and supplies a modeled renderer.
+ISInventoryPane._cleanUIOwnRenderdetails = ISInventoryPane.renderdetails
 local inputPaths = {
+    [ISInventoryPane._cleanUIOwnRenderdetails] = cleanDir .. "/media/lua/client/ISUI/ISInventoryPane.lua",
     [ISInventoryPane.onMouseDown] = cleanDir .. "/media/lua/client/ISUI/ISInventoryPane.lua",
     [ISInventoryPane.onMouseDoubleClick] = cleanDir .. "/media/lua/client/ISUI/ISInventoryPane.lua",
 }

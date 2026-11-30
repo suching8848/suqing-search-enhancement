@@ -26,5 +26,10 @@
     "steamcmd_anonymous_download": true,
     "every_downloaded_file_sha256_matches_frozen_content": true,
     "existing_title_preview_gallery_tags_visibility_dependencies_preserved": true
+  },
+  "additional_offline_regressions": {
+    "game_version": "42.22.2 3d39148846",
+    "assertions": 1322,
+    "scope": "CleanUI 2.10.8 search ordering, selection, drag release, and runtime regressions"
   }
 }

@@ -369,7 +369,7 @@ H.__index = nil
 
 -- Reviewed CleanUI's text callback must still see the real field and update
 -- controls. Only its identical native inventory-search operation is skipped.
-local cleanDir, cleanVersion = "D:/fixtures/CleanUI/42.22", "2.10.5"
+local cleanDir, cleanVersion = "D:/fixtures/CleanUI/42.22", "2.10.6"
 local refresh = function(self)
     self.refreshContainerCount = self.refreshContainerCount + 1
     self.itemslist = {}
@@ -406,8 +406,11 @@ equal(SuQingSearch.Integration.reviewedNativeSearch(reviewedPane), true, "curren
 cleanVersion = "2.10.4"
 equal(SuQingSearch.Integration.reviewedNativeSearch(reviewedPane), true, "previous CleanUI remains reviewed")
 cleanVersion = "2.10.6"
+equal(SuQingSearch.Integration.reviewedNativeSearch(reviewedPane), true, "legacy overlay CleanUI remains reviewed")
+cleanVersion = "2.10.9"
 equal(SuQingSearch.Integration.reviewedNativeSearch(reviewedPane), false, "unknown CleanUI stays on fallback")
-cleanVersion = "2.10.5"
+cleanVersion = "2.10.8"
+equal(SuQingSearch.Integration.reviewedNativeSearch(reviewedPane), true, "native callback CleanUI sources are reviewed")
 CleanUI_SnakeUtilsRenderCompatInstalled = true
 equal(SuQingSearch.Integration.reviewedNativeSearch(reviewedPane), false, "Snake renderer combination stays on fallback")
 CleanUI_SnakeUtilsRenderCompatInstalled = nil

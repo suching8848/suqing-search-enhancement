@@ -39,7 +39,8 @@ M.emit("OnGameStart")
 case()
 local realFix = assert(SuQingUIInteractionFixes and SuQingUIInteractionFixes.proximitySelection,
     "load the real deployed proximity selection patch before this test")
-equal(realFix.version == "1.0.1" or realFix.version == "1.0.2" or realFix.version == "1.0.3", true, "reviewed real selection bridge version")
+equal(realFix.version == "1.0.1" or realFix.version == "1.0.2"
+    or realFix.version == "1.0.3" or realFix.version == "1.0.4" or realFix.version == "1.0.5" or realFix.version == "1.0.6", true, "reviewed real selection bridge version")
 equal(realFix.installed, true, "real patch installed through OnGameStart")
 local pane, state, items, groups = makeFour()
 local backingItems = pane.inventory:getItems().values
@@ -389,7 +390,10 @@ equal(pane.yScroll, -90, "clearing query does not force scroll movement")
 case()
 for _, fixture in ipairs({
     { "2.10.4", "42.19", true }, { "2.10.5", "42.22", true },
-    { "2.10.5", "42.16", false }, { "2.10.6", "42.22", false }, { false, "42.22", false },
+    { "2.10.5", "42.16", false }, { "2.10.6", "42.19", true }, { "2.10.6", "42.22", true },
+    { "2.10.6", "42.16", false }, { "2.10.7", "42.19", true }, { "2.10.7", "42.22", true },
+    { "2.10.7", "42.16", false }, { "2.10.8", "42.22", true }, { "2.10.8", "42.19", true },
+    { "2.10.8", "42.16", false }, { "2.10.9", "42.22", false }, { false, "42.22", false },
 }) do
     local version, branch, reviewed = fixture[1], fixture[2], fixture[3]
     M.cleanVersion, M.cleanBranch = version, "D:/fixture/CleanUI/" .. branch
