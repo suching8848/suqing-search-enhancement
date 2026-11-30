@@ -4,6 +4,8 @@
 
 ## 0.1.4-rc.6 · 2026-11-30
 
+已发布 0.1.4-rc.6。从 Steam 下载的 18 个文件均与发布包一致。[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [核验记录](publishing/verification-20261130.json)
+
 适配 CleanUI 2.10.8 的行复用和搜索结果置顶。 已完成 B42.22.2 单人离线检查，本轮交互待进档验收。
 
 当前工坊ID、可见性与上传状态见[workshop-item.json](publishing/workshop-item.json)。release/中的冻结manifest保留准备时状态；其中历史uploaded=false不代表当前工坊状态。

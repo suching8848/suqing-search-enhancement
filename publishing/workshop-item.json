@@ -13,12 +13,12 @@
   "upload_acknowledged": true,
   "native_readback_verified": true,
   "gameplay_acceptance_changed": false,
-  "recorded_at_bjt": "2026-11-18T02:57:05.788898+08:00",
+  "recorded_at_bjt": "2026-11-30T11:03:32+08:00",
   "identity_policy": "Reuse this item for later updates; never create another item merely because a new local candidate is prepared.",
   "uploaded": true,
   "uploaded_verified_private": false,
-  "verified_at_bjt": "2026-11-18T02:57:05.788898+08:00",
-  "verification_scope": "Native success and uncached title/description/metadata/size/preview size/tags/dependencies; no remote file download or gameplay test.",
+  "verified_at_bjt": "2026-11-30T11:03:32+08:00",
+  "verification_scope": "Uncached SteamUGC readback, public API and SHA-256 for every independently downloaded SteamCMD file.",
   "preparation_record_policy": "This file is the current item identity and upload/visibility status. Immutable release manifests describe their freeze-time state; uploaded=false in a historical preparation record is not the current Steam item status.",
   "previous_verified_state": {
     "uploaded_version": "0.1.3",
@@ -30,18 +30,18 @@
     "current_content_bytes": 766867,
     "native_verification": "release/0.1.3_20261108/native-verification.json"
   },
-  "uploaded_version": "0.1.4-rc.5",
-  "candidate_version": "0.1.4-rc.5",
+  "uploaded_version": "0.1.4-rc.6",
+  "candidate_version": "0.1.4-rc.6",
   "candidate_uploaded": true,
-  "current_visibility_read_at_bjt": "2026-11-18T02:57:05.788898+08:00",
+  "current_visibility_read_at_bjt": "2026-11-30T11:03:32+08:00",
   "current_visibility_source": "Uncached Steam native readback verified visibility 0.",
   "gameplay_acceptance_version": "0.1.3-rc.2",
-  "candidate_update_status": "Native submit success and matching uncached readback",
-  "previous_uploaded_version": "0.1.4-rc.3",
+  "candidate_update_status": "uploaded_verified_public",
+  "previous_uploaded_version": "0.1.4-rc.5",
   "uploaded_verified_public": true,
-  "current_content_tree_sha256": "caaa3d02a20168d50c8b585c3fb83f6a3cc0a4aebbf5fc1389ceba4982bb4d5a",
-  "current_content_bytes": 773706,
-  "native_verification": "publishing/verification-0.1.4-rc.5.json",
+  "current_content_tree_sha256": "caa7018e41dd5d8718875536dcaa8bdaf999d9994a5df01408655b3dfcf4a589",
+  "current_content_bytes": 774273,
+  "native_verification": "publishing/verification-20261130.json",
   "verification_history": [
     {
       "visibility": "private",
@@ -72,11 +72,30 @@
       "native_verification": "release/0.1.3_20261108/native-verification.json"
     }
   ],
-  "version": "0.1.4-rc.5",
+  "version": "0.1.4-rc.6",
   "mod_versions": {
-    "SuQingSearchEnhancement": "0.1.4-rc.5"
+    "SuQingSearchEnhancement": "0.1.4-rc.6"
   },
-  "content_tree_sha256": "caaa3d02a20168d50c8b585c3fb83f6a3cc0a4aebbf5fc1389ceba4982bb4d5a",
-  "content_bytes": 773706,
-  "content_file_count": 18
+  "content_tree_sha256": "caa7018e41dd5d8718875536dcaa8bdaf999d9994a5df01408655b3dfcf4a589",
+  "content_bytes": 774273,
+  "content_file_count": 18,
+  "previous_publication_summary": {
+    "version": "0.1.4-rc.5",
+    "content_tree_sha256": "caaa3d02a20168d50c8b585c3fb83f6a3cc0a4aebbf5fc1389ceba4982bb4d5a",
+    "manifest": "8644446508703799607",
+    "record_commit": "195c7624e0d0a9f7642ad487a1fa66a0a33c1926",
+    "record_file": "publishing/workshop-item.json"
+  },
+  "public_api_readback_verified": true,
+  "title": "蘇清的搜索增强 | SuQing's Search Enhancement",
+  "tags": [
+    "Build 42",
+    "Interface",
+    "QOL"
+  ],
+  "actual_workshop_children": [],
+  "actual_preview_bytes": 638215,
+  "workshop_manifest": "3620577965243312860",
+  "source_git_commit": "7e8c599061e63b94e60028d0d5e17e970507c8dc",
+  "workshop_updated_at_bjt": "2026-11-30T11:03:26+08:00"
 }

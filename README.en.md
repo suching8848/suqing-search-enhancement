@@ -4,6 +4,8 @@
 
 ## 0.1.4-rc.6 · 2026-11-30
 
+Public release 0.1.4-rc.6. All 18 downloaded files matched the release package. [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [Verification](publishing/verification-20261130.json)
+
 Adapts row reuse and prioritization of search results to CleanUI 2.10.8. Offline checks cover Build 42.22.2 single-player. The new interactions await in-game confirmation.
 
 Current item identity, visibility and upload status: [workshop-item.json](publishing/workshop-item.json). Frozen manifests under release/ retain their preparation-time state; an old uploaded=false value there does not describe the current Steam item.

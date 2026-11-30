@@ -1,0 +1,30 @@
+{
+  "app_id": 108600,
+  "publishedfileid": "3834692575",
+  "slug": "search-enhancement",
+  "version": "0.1.4-rc.6",
+  "workshop_visibility": "public",
+  "source_commit": "7e8c599061e63b94e60028d0d5e17e970507c8dc",
+  "previous_version": "0.1.4-rc.5",
+  "previous_tree_sha256": "caaa3d02a20168d50c8b585c3fb83f6a3cc0a4aebbf5fc1389ceba4982bb4d5a",
+  "previous_workshop_manifest": "8644446508703799607",
+  "workshop_manifest": "3620577965243312860",
+  "mod_versions": {
+    "SuQingSearchEnhancement": "0.1.4-rc.6"
+  },
+  "content_tree_sha256": "caa7018e41dd5d8718875536dcaa8bdaf999d9994a5df01408655b3dfcf4a589",
+  "files": 18,
+  "content_bytes": 774273,
+  "description_sha256": "569b9bebd37cbe42972afa562612d2e540eb58898c079ea3a71702fbba548382",
+  "note_sha256": "90fe3414e4f64a0b6186b6d24c883ac7e7126d0ff214847d659c61ab3158c9a6",
+  "steam_submit_result": 1,
+  "verified_at_bjt": "2026-11-30T11:06:05+08:00",
+  "steam_updated_at_bjt": "2026-11-30T11:03:26+08:00",
+  "verification": {
+    "native_uncached": true,
+    "public_api": true,
+    "steamcmd_anonymous_download": true,
+    "every_downloaded_file_sha256_matches_frozen_content": true,
+    "existing_title_preview_gallery_tags_visibility_dependencies_preserved": true
+  }
+}
