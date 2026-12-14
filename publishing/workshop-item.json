@@ -17,7 +17,7 @@
   "identity_policy": "Reuse this item for later updates; never create another item merely because a new local candidate is prepared.",
   "uploaded": true,
   "uploaded_verified_private": false,
-  "verified_at_bjt": "2026-11-30T11:03:32+08:00",
+  "verified_at_bjt": "2026-12-15 00:24:00",
   "verification_scope": "Uncached SteamUGC readback, public API and SHA-256 for every independently downloaded SteamCMD file.",
   "preparation_record_policy": "This file is the current item identity and upload/visibility status. Immutable release manifests describe their freeze-time state; uploaded=false in a historical preparation record is not the current Steam item status.",
   "previous_verified_state": {
@@ -39,7 +39,7 @@
   "candidate_update_status": "uploaded_verified_public",
   "previous_uploaded_version": "0.1.4-rc.5",
   "uploaded_verified_public": true,
-  "current_content_tree_sha256": "caa7018e41dd5d8718875536dcaa8bdaf999d9994a5df01408655b3dfcf4a589",
+  "current_content_tree_sha256": "89f849bbcae94c608d529c3bbc36c684da055a264be0ddaf431ba3349d5dc846",
   "current_content_bytes": 774273,
   "native_verification": "publishing/verification-20261130.json",
   "verification_history": [
@@ -72,13 +72,13 @@
       "native_verification": "release/0.1.3_20261108/native-verification.json"
     }
   ],
-  "version": "0.1.4-rc.6",
+  "version": "0.1.4-rc.9",
   "mod_versions": {
-    "SuQingSearchEnhancement": "0.1.4-rc.6"
+    "SuQingSearchEnhancement": "0.1.4-rc.9"
   },
-  "content_tree_sha256": "caa7018e41dd5d8718875536dcaa8bdaf999d9994a5df01408655b3dfcf4a589",
-  "content_bytes": 774273,
-  "content_file_count": 18,
+  "content_tree_sha256": "89f849bbcae94c608d529c3bbc36c684da055a264be0ddaf431ba3349d5dc846",
+  "content_bytes": 1549655,
+  "content_file_count": 36,
   "previous_publication_summary": {
     "version": "0.1.4-rc.5",
     "content_tree_sha256": "caaa3d02a20168d50c8b585c3fb83f6a3cc0a4aebbf5fc1389ceba4982bb4d5a",
@@ -95,7 +95,11 @@
   ],
   "actual_workshop_children": [],
   "actual_preview_bytes": 638215,
-  "workshop_manifest": "3620577965243312860",
-  "source_git_commit": "7e8c599061e63b94e60028d0d5e17e970507c8dc",
-  "workshop_updated_at_bjt": "2026-11-30T11:03:26+08:00"
+  "workshop_manifest": "8759690226299941695",
+  "workshop_updated_at_bjt": "2026-12-14 23:49:54",
+  "current_update_version": "0.1.4-rc.9",
+  "current_publication": "publishing/42.23.0-3834692575.json",
+  "current_mod_versions": {
+    "SuQingSearchEnhancement": "0.1.4-rc.9"
+  }
 }

@@ -2,6 +2,16 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-15
+
+[3834692575 · 0.1.4-rc.9](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [SHA-256](publishing/42.23.0-3834692575.json)
+
+同步搜索增强 rc.9 与 CleanUI 2.10.10 兼容代码，已核对匿名下载文件，进档待验收。
+
+[分支文件清单](publishing/branches-42.23.0.json)列出工坊文件及校验值。完整安装包请使用上面的原工坊条目。部分资源和编译产物仅随工坊包分发。
+
+---
+
 ## 0.1.4-rc.6 · 2026-11-30
 
 已发布 0.1.4-rc.6。从 Steam 下载的 18 个文件均与发布包一致。[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [核验记录](publishing/verification-20261130.json)
@@ -12,7 +22,6 @@
 
 发布沿用同一个工坊条目。 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [GitHub 源码](https://github.com/suching8848/suqing-search-enhancement)
 
-[English](README.en.md)
 
 当前源码为 0.1.4-rc.6 候选，面向 Project Zomboid B42.21 和 B42.22.2 单人。CleanUI 42.22 恢复被选堆叠的可见子行，搜索置顶与刷新保留这一行为及 Shift 锚点。Mod ID 为 `SuQingSearchEnhancement`。搜索分帧执行，当前列表有首批命中时立即高亮和置顶。后续高亮随扫描补齐，稳定列表合并相邻的置顶更新。F8 扫描期间显示「搜索中」，核对容器范围与内容后显示最终命中数。相同查询复用文字匹配，拼音缓存逐项淘汰。已核对的 CleanUI 路径在列表及筛选条件稳定时复用原生列表顺序，展开或折叠堆叠时复用点击触发的刷新，使首帧保持命中置顶。
 
