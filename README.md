@@ -2,6 +2,16 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-23
+
+[0.1.4-rc.10](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [发布核验](publishing/42.23.0-3834692575.json)
+
+适配 CleanUI 2.11.0。复用搜索结果前检查当前搜索框和排序回调，保留结果置顶、堆叠选区和拖动。
+
+已核对离线测试及 Steam 匿名下载文件。实际游戏表现待验证。
+
+## 以往发布与使用说明
+
 ## B42.23.0 · 2026-12-15
 
 [3834692575 · 0.1.4-rc.9](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [SHA-256](publishing/42.23.0-3834692575.json)

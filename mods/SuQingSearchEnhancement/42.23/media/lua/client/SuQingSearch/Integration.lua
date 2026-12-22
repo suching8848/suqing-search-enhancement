@@ -98,6 +98,12 @@ end
 local cleanPane = "isui/isinventorypane.lua"
 local pinyinID = "PinyinSearch_SafeSources_4221_LocalFix"
 local pinyinFile = "pinyinsafecompat.lua"
+local function knownPane(version, directory)
+    return (version == "2.10.10" or version == "2.11.0")
+        and directory and directory:match("/42%.23$")
+        and not CleanUI_SnakeUtilsRenderCompatInstalled
+end
+
 local function reviewedSource(fn, id, version, file)
     if type(fn) ~= "function" or not getFilenameOfClosure or not getModInfoByID then return false end
     local ok, matches = pcall(function()
@@ -107,9 +113,13 @@ local function reviewedSource(fn, id, version, file)
         local directory = normalizedPath(info:getVersionDir())
         if not directory then return false end
         if id == "CleanUI" then
-            if actualVersion ~= "2.10.10" or not directory:match("/42%.23$")
-                or CleanUI_SnakeUtilsRenderCompatInstalled then return false end
+            if not knownPane(actualVersion, directory) then return false end
         elseif actualVersion ~= version then
+            return false
+        elseif (id == pinyinID and version == "1.1.2"
+            or id == "Codex_InventoryTransferPerformance_4221" and version == "1.3.0"
+            or id == "SuQingUIInteractionFixes" and version == "1.0.9")
+            and not directory:match("/42%.23$") then
             return false
         end
         return normalizedPath(getFilenameOfClosure(fn)) == directory .. "/media/lua/client/" .. file
@@ -118,12 +128,25 @@ local function reviewedSource(fn, id, version, file)
 end
 
 function M.reviewedNativeSearch(pane, refresh)
+    -- Pinyin and selection can own both callbacks. Validate the active base
+    -- even when neither closure points directly at CleanUI.
+    if getActivatedMods and getModInfoByID then
+        local ok, supported = pcall(function()
+            local mods = getActivatedMods()
+            if not mods or not (mods:contains("CleanUI") or mods:contains("\\CleanUI")) then return true end
+            local base = getModInfoByID("CleanUI") or getModInfoByID("\\CleanUI")
+            return base and knownPane(tostring(base:getModVersion()), normalizedPath(base:getVersionDir()))
+        end)
+        if not ok or not supported then return false end
+    end
     local search = pane.searchContainer
     refresh = refresh or pane.refreshContainer
     return (reviewedSource(search, "CleanUI", nil, cleanPane)
-            or reviewedSource(search, pinyinID, "1.1.1", pinyinFile))
+            or reviewedSource(search, pinyinID, "1.1.1", pinyinFile)
+            or reviewedSource(search, pinyinID, "1.1.2", pinyinFile))
         and (reviewedSource(refresh, "CleanUI", nil, cleanPane)
             or reviewedSource(refresh, pinyinID, "1.1.1", pinyinFile)
+            or reviewedSource(refresh, pinyinID, "1.1.2", pinyinFile)
             or reviewedSource(refresh, "NeatUI_Equipment", "1.0.2", "neatequipment/patches/neq_hideequipped.lua")
             or reviewedSource(refresh, "Codex_InventoryTransferPerformance_4221", "1.2.2", "codex_inventorytransferperformance.lua")
             or reviewedSource(refresh, "Codex_InventoryTransferPerformance_4221", "1.2.3", "codex_inventorytransferperformance.lua")
@@ -132,13 +155,15 @@ function M.reviewedNativeSearch(pane, refresh)
             or reviewedSource(refresh, "Codex_InventoryTransferPerformance_4221", "1.2.6", "codex_inventorytransferperformance.lua")
             or reviewedSource(refresh, "Codex_InventoryTransferPerformance_4221", "1.2.7", "codex_inventorytransferperformance.lua")
             or reviewedSource(refresh, "Codex_InventoryTransferPerformance_4221", "1.2.8", "codex_inventorytransferperformance.lua")
+            or reviewedSource(refresh, "Codex_InventoryTransferPerformance_4221", "1.3.0", "codex_inventorytransferperformance.lua")
             or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.1", "suqing_proximityselectionfix.lua")
             or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.2", "suqing_proximityselectionfix.lua")
             or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.3", "suqing_proximityselectionfix.lua")
             or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.4", "suqing_proximityselectionfix.lua")
             or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.5", "suqing_proximityselectionfix.lua")
             or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.6", "suqing_proximityselectionfix.lua")
-            or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.8", "suqing_proximityselectionfix.lua"))
+            or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.8", "suqing_proximityselectionfix.lua")
+            or reviewedSource(refresh, "SuQingUIInteractionFixes", "1.0.9", "suqing_proximityselectionfix.lua"))
 end
 
 local function withCategoryOnly(handler, original, category, ...)

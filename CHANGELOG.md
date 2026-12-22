@@ -1,5 +1,11 @@
 # Changes / 更新
 
+## 0.1.4-rc.10 · 2026-12-23
+
+适配 CleanUI 2.11.0。复用搜索结果前检查当前搜索框和排序回调，保留结果置顶、堆叠选区和拖动。
+
+Supports CleanUI 2.11.0. Checks the active search and sorting callbacks before reusing results, preserving result priority, stack selections and dragging.
+
 ## 0.1.4-rc.6 · 2026-11-30
 
 适配 CleanUI 2.10.8 的行复用和搜索结果置顶。

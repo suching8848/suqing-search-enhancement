@@ -2,6 +2,16 @@
 
 [简体中文](README.md) · [English](README.en.md)
 
+## B42.23.0 · 2026-12-23
+
+[0.1.4-rc.10](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [Release checks](publishing/42.23.0-3834692575.json)
+
+Supports CleanUI 2.11.0. Checks the active search and sorting callbacks before reusing results, preserving result priority, stack selections and dragging.
+
+Offline checks passed. Every file matched the anonymous Steam download. In-game testing is pending.
+
+## Earlier releases and usage notes
+
 ## B42.23.0 · 2026-12-15
 
 [3834692575 · 0.1.4-rc.9](https://steamcommunity.com/sharedfiles/filedetails/?id=3834692575) · [SHA-256](publishing/42.23.0-3834692575.json)

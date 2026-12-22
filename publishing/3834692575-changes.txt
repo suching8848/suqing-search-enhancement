@@ -1,0 +1,4 @@
+0.1.4-rc.10 · B42.23.0
+适配 CleanUI 2.11.0。复用搜索结果前检查当前搜索框和排序回调，保留结果置顶、堆叠选区和拖动。
+Supports CleanUI 2.11.0. Checks the active search and sorting callbacks before reusing results, preserving result priority, stack selections and dragging.
+离线验证通过，游戏内待验。 / Offline checks passed. In-game testing pending.

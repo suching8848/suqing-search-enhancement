@@ -43,9 +43,9 @@
   "upload_authorized": true,
   "candidate_status": "uploaded_verified_public",
   "candidate_uploaded": true,
-  "previous_uploaded_version": "0.1.4-rc.5",
+  "previous_uploaded_version": "0.1.4-rc.9",
   "uploaded_verified_public": true,
-  "verified_at_bjt": "2026-12-15 00:24:00",
+  "verified_at_bjt": "2026-12-23 01:14:10",
   "previous_verified_release_preparation": {
     "version": "0.1.3",
     "prepared_at": "2026-11-08T16:24:12.024721+08:00",
@@ -55,13 +55,20 @@
     "release_manifest": "release/0.1.3_20261108/release-manifest.json",
     "native_verification": "release/0.1.3_20261108/native-verification.json"
   },
-  "version": "0.1.4-rc.9",
+  "version": "0.1.4-rc.10",
   "native_verification": "publishing/verification-20261130.json",
-  "current_update_version": "0.1.4-rc.9",
+  "current_update_version": "0.1.4-rc.10",
   "current_publication": "publishing/42.23.0-3834692575.json",
-  "current_content_tree_sha256": "89f849bbcae94c608d529c3bbc36c684da055a264be0ddaf431ba3349d5dc846",
+  "current_content_tree_sha256": "2307ef640e6981843587c9bd74dc59c6115724b107f334f8826b97ffd7cc76e9",
   "current_mod_versions": {
-    "SuQingSearchEnhancement": "0.1.4-rc.9"
+    "SuQingSearchEnhancement": "0.1.4-rc.10"
   },
-  "workshop_updated_at_bjt": "2026-12-14 23:49:54"
+  "workshop_updated_at_bjt": "2026-12-23T01:11:45+08:00",
+  "workshop_manifest": "7835787172663472154",
+  "content_bytes": 1551518,
+  "content_file_count": 36,
+  "content_tree_sha256": "2307ef640e6981843587c9bd74dc59c6115724b107f334f8826b97ffd7cc76e9",
+  "changed_mod_ids": [
+    "SuQingSearchEnhancement"
+  ]
 }

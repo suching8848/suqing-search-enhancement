@@ -1,16 +1,31 @@
 {
   "app_id": 108600,
   "workshop_id": "3834692575",
-  "version": "0.1.4-rc.9",
+  "version": "0.1.4-rc.10",
+  "workshop_manifest": "7835787172663472154",
+  "content_tree_sha256": "2307ef640e6981843587c9bd74dc59c6115724b107f334f8826b97ffd7cc76e9",
   "mod_versions": {
-    "SuQingSearchEnhancement": "0.1.4-rc.9"
+    "SuQingSearchEnhancement": "0.1.4-rc.10"
   },
-  "content_bytes": 1549655,
+  "content_bytes": 1551518,
   "content_file_count": 36,
-  "workshop_manifest": "8759690226299941695",
-  "content_tree_sha256": "89f849bbcae94c608d529c3bbc36c684da055a264be0ddaf431ba3349d5dc846",
-  "published_at_bjt": "2026-12-14 23:49:54",
-  "verified_at_bjt": "2026-12-15 00:24:00",
+  "verified_at_bjt": "2026-12-23 01:14:10",
+  "published_at_bjt": "2026-12-23T01:11:45+08:00",
   "anonymous_download_matches": true,
-  "in_game_tested": false
+  "in_game_tested": false,
+  "previous_workshop_manifest": "8759690226299941695",
+  "changed_mod_ids": [
+    "SuQingSearchEnhancement"
+  ],
+  "changed_files": [
+    "mods/SuQingSearchEnhancement/42.23/media/lua/client/SuQingSearch/Integration.lua",
+    "mods/SuQingSearchEnhancement/42.23/media/lua/client/SuQingSearch/Ordering.lua",
+    "mods/SuQingSearchEnhancement/42.23/mod.info"
+  ],
+  "added_mod_ids": [],
+  "workshop_description_sha256": "7502922e6326debc3a9acb05921f227f1a491dcb44e47c1eaba04d642e5b4179",
+  "offline_tests": {
+    "lua_compilation": true,
+    "json_parsing": true
+  }
 }

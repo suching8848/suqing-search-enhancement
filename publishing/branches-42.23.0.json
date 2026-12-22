@@ -6,17 +6,25 @@
         "sha256": "0d8d69e530fe768d73e2a7d0531ac4b4677c38cee34a16d5bdecf886950daa99",
         "bytes": 34081
       },
-      "mod.info": {
-        "sha256": "97d8d44197a1eac1e911dc2b1a3b71d2939e331f6c12c52729f265c5f1360f6e",
-        "bytes": 1415
+      "media/lua/client/SuQingSearch/Integration.lua": {
+        "sha256": "ff0a1e9332c2e3748e2efc416ec3ba1e1554feac0c7278d42dbe05205e808cce",
+        "bytes": 17655
       },
-      "poster.png": {
-        "sha256": "49ac0ac59159099626047688a9942adbc7bd13e62223464941bc316bc98b18b9",
-        "bytes": 638215
+      "media/lua/client/SuQingSearch/Ordering.lua": {
+        "sha256": "9bdc80a0dd26028c49bebb5d0e591741dc03fd5383d8fd961aa82a26d832d057",
+        "bytes": 26432
       },
-      "media/sandbox-options.txt": {
-        "sha256": "8328d0aec725ae07ed1a15931bb453e5df82ad1277c262812c1331f285fbe9f0",
-        "bytes": 211
+      "media/lua/client/SuQingSearch/Panel.lua": {
+        "sha256": "468f03529200c5e572861a7e01b50ea6940887b2557d04a410e963b0410d505f",
+        "bytes": 7385
+      },
+      "media/lua/client/SuQingSearch/Runtime.lua": {
+        "sha256": "3ac55a5987cfa7d738f12afbb6f9d292ebc4f59f63f4988d64e8d130b1ee64c8",
+        "bytes": 20083
+      },
+      "media/lua/client/SuQingSearch/Settings.lua": {
+        "sha256": "26ae64769ca9ad3cd3cc38c7e88373d33c5d71d2c544c10b1290d634b6174b68",
+        "bytes": 2283
       },
       "media/lua/client/SuQingSearchEnhancement.lua": {
         "sha256": "486b78e721f80f5efb03028ef5319b233dc0bb35c6d355d465768e3b17cce6af",
@@ -54,25 +62,17 @@
         "sha256": "e6fdf0fd6aaa2a0cbe7ea87d4c51ccd1073fb8d92449141e7e3ea70f71fc2ca9",
         "bytes": 4014
       },
-      "media/lua/client/SuQingSearch/Integration.lua": {
-        "sha256": "12cb37699e2f70a156d6e8aec71c0b3d0acead413a948fa6c77f10a0361a92de",
-        "bytes": 16191
+      "media/sandbox-options.txt": {
+        "sha256": "8328d0aec725ae07ed1a15931bb453e5df82ad1277c262812c1331f285fbe9f0",
+        "bytes": 211
       },
-      "media/lua/client/SuQingSearch/Ordering.lua": {
-        "sha256": "bfe38affc15dabd61b4b607dd641ee0b1e36f49260eed822619df1bd50e12133",
-        "bytes": 26034
+      "mod.info": {
+        "sha256": "3129fdcb7b11082c4e8131636173d16f10ca6afb30a4fd991b9523ffb0ecf6cd",
+        "bytes": 1416
       },
-      "media/lua/client/SuQingSearch/Panel.lua": {
-        "sha256": "468f03529200c5e572861a7e01b50ea6940887b2557d04a410e963b0410d505f",
-        "bytes": 7385
-      },
-      "media/lua/client/SuQingSearch/Runtime.lua": {
-        "sha256": "3ac55a5987cfa7d738f12afbb6f9d292ebc4f59f63f4988d64e8d130b1ee64c8",
-        "bytes": 20083
-      },
-      "media/lua/client/SuQingSearch/Settings.lua": {
-        "sha256": "26ae64769ca9ad3cd3cc38c7e88373d33c5d71d2c544c10b1290d634b6174b68",
-        "bytes": 2283
+      "poster.png": {
+        "sha256": "49ac0ac59159099626047688a9942adbc7bd13e62223464941bc316bc98b18b9",
+        "bytes": 638215
       }
     }
   }

@@ -43,7 +43,7 @@ local function reviewedCleanUI(info)
     info = info or (getModInfoByID and (getModInfoByID("CleanUI") or getModInfoByID("\\CleanUI")))
     if not info or not info.getModVersion then return false end
     local version = tostring(info:getModVersion())
-    return version == "2.10.10" and cleanUIBranch(info) == "42.23"
+    return (version == "2.10.10" or version == "2.11.0") and cleanUIBranch(info) == "42.23"
         and not CleanUI_SnakeUtilsRenderCompatInstalled
 end
 
@@ -218,6 +218,7 @@ local stackInputSources = {
     { "CleanUI", "2.10.8", "isui/isinventorypane.lua" },
     { "CleanUI", "2.10.9", "isui/isinventorypane.lua" },
     { "CleanUI", "2.10.10", "isui/isinventorypane.lua" },
+    { "CleanUI", "2.11.0", "isui/isinventorypane.lua" },
     { "SuQingUIInteractionFixes", "1.0.1", "suqing_proximityselectionfix.lua" },
     { "SuQingUIInteractionFixes", "1.0.2", "suqing_proximityselectionfix.lua" },
     { "SuQingUIInteractionFixes", "1.0.3", "suqing_proximityselectionfix.lua" },
@@ -226,6 +227,7 @@ local stackInputSources = {
     { "SuQingUIInteractionFixes", "1.0.6", "suqing_proximityselectionfix.lua" },
     { "SuQingUIInteractionFixes", "1.0.7", "suqing_proximityselectionfix.lua" },
     { "SuQingUIInteractionFixes", "1.0.8", "suqing_proximityselectionfix.lua" },
+    { "SuQingUIInteractionFixes", "1.0.9", "suqing_proximityselectionfix.lua" },
     { "Codex_InventoryTransferPerformance_4221", "1.2.2", "codex_inventorytransferperformance.lua" },
     { "Codex_InventoryTransferPerformance_4221", "1.2.3", "codex_inventorytransferperformance.lua" },
     { "Codex_InventoryTransferPerformance_4221", "1.2.4", "codex_inventorytransferperformance.lua" },
@@ -233,6 +235,7 @@ local stackInputSources = {
     { "Codex_InventoryTransferPerformance_4221", "1.2.6", "codex_inventorytransferperformance.lua" },
     { "Codex_InventoryTransferPerformance_4221", "1.2.7", "codex_inventorytransferperformance.lua" },
     { "Codex_InventoryTransferPerformance_4221", "1.2.8", "codex_inventorytransferperformance.lua" },
+    { "Codex_InventoryTransferPerformance_4221", "1.3.0", "codex_inventorytransferperformance.lua" },
 }
 local observedInputs = {}
 
@@ -250,7 +253,8 @@ local function reviewedStackInput(fn)
             local info = getModInfoByID(id) or getModInfoByID("\\" .. id)
             if info and tostring(info:getModVersion()) == version and (id ~= "CleanUI" or reviewedCleanUI(info)) then
                 local directory = normalizedPath(info:getVersionDir())
-                if directory and source == directory .. "/media/lua/client/" .. file then return true end
+                if directory and source == directory .. "/media/lua/client/" .. file
+                    and ((version ~= "1.3.0" and version ~= "1.0.9") or cleanUIBranch(info) == "42.23") then return true end
             end
         end
         return false
@@ -305,7 +309,7 @@ end
 local function reviewedSelectionBridge(pane)
     local bridge = SuQingUIInteractionFixes and SuQingUIInteractionFixes.proximitySelection
     return bridge and (bridge.version == "1.0.1" or bridge.version == "1.0.2"
-        or bridge.version == "1.0.3" or bridge.version == "1.0.4" or bridge.version == "1.0.5" or bridge.version == "1.0.6" or bridge.version == "1.0.7" or bridge.version == "1.0.8")
+        or bridge.version == "1.0.3" or bridge.version == "1.0.4" or bridge.version == "1.0.5" or bridge.version == "1.0.6" or bridge.version == "1.0.7" or bridge.version == "1.0.8" or bridge.version == "1.0.9")
         and bridge.installed == true and bridge.enabled == true
         and not pane.doController and pane.inventory and pane.inventory.getType
         and pane.inventory:getType() == "proxInv"
